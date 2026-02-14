@@ -1,0 +1,263 @@
+/* ============================= */
+/* RESET */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(-45deg, #FFDEE9, #FFC2D1, #FF8FA3, #FF4D6D);
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    color: #5A0E2E;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    position: relative;
+}
+
+/* Animated Gradient */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================= */
+/* BACKGROUND DECORATION */
+/* ============================= */
+
+/* Floating Hearts */
+body.floating-hearts::before {
+    content: "💖 💗 💕 💘 💝 💓 💞 💌 💖 💗 💕 💘 💝 💓";
+    position: fixed;
+    width: 100%;
+    font-size: 30px;
+    opacity: 0.06;
+    animation: floatHearts 30s linear infinite;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatHearts {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-100vh); }
+}
+
+/* Glow Blobs */
+body.glow-background::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: #ff8fa3;
+    filter: blur(150px);
+    opacity: 0.4;
+    top: -150px;
+    left: -150px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Sparkle Overlay */
+body::selection {
+    background: #ff4d6d;
+    color: white;
+}
+
+/* ============================= */
+/* GLOBAL SECTION */
+/* ============================= */
+
+.page {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-top: 30px;
+}
+
+/* ============================= */
+/* LANDING PAGE */
+/* ============================= */
+
+#landing {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.landing-container {
+    max-width: 700px;
+    padding: 20px;
+}
+
+.main-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-style: italic;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+
+/* ============================= */
+/* BUTTONS */
+/* ============================= */
+
+.button-group {
+    position: relative;
+}
+
+.btn {
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-yes {
+    background: #FF3366;
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.8);
+}
+
+.btn-no {
+    background: #FF9EB5;
+    color: #5A0E2E;
+    position: absolute;
+}
+
+/* ============================= */
+/* FLOWERS SECTION */
+/* ============================= */
+
+.flowers-section {
+    background: linear-gradient(135deg, rgba(255,204,213,0.8), rgba(255,143,163,0.8));
+    backdrop-filter: blur(5px);
+}
+
+.image-group {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.floating-img {
+    width: 220px;
+    animation: floatImage 4s ease-in-out infinite;
+}
+
+.chocolate {
+    animation-delay: 2s;
+}
+
+@keyframes floatImage {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ============================= */
+/* LETTER SECTION */
+/* ============================= */
+
+.letter-section {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(8px);
+}
+
+.letter-card {
+    background: white;
+    padding: 50px;
+    border-radius: 25px;
+    max-width: 700px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.paper-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* ============================= */
+/* QR SECTION */
+/* ============================= */
+
+.qr-section {
+    background: linear-gradient(135deg, rgba(255,77,109,0.9), rgba(255,143,163,0.9));
+    color: white;
+}
+
+.qr-wrapper {
+    margin: 30px 0;
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.qr-code {
+    width: 200px;
+}
+
+.qr-caption {
+    margin-top: 20px;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    .main-title {
+        font-size: 2.3rem;
+    }
+
+    .floating-img {
+        width: 160px;
+    }
+
+    .letter-card {
+        padding: 30px;
+    }
+
+    .qr-code {
+        width: 160px;
+    }
+}
